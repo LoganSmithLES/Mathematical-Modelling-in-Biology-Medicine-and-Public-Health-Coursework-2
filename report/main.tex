@@ -1,0 +1,838 @@
+\documentclass{cwtemplate}
+
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{placeins}
+\usepackage{refcount}
+
+% Float placement
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.9}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+
+\graphicspath{{./}{figures/}{../figures/}}
+
+\makeatletter
+\g@addto@macro{\UrlBreaks}{\do\-}
+\makeatother
+
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\,\nolinkurl{#1}}}
+\hyphenation{di-meri-sa-tion tetra-meri-sa-tion multi-meri-sa-tion}
+
+\title{Coursework 2}
+\authors{Logan Elliott Smith (2842785)}
+
+\begin{document}
+\maketitle
+
+\newpage
+\renewcommand{\thepage}{\arabic{page}}
+\setcounter{page}{1}
+
+% ===========================================================================
+\section{Introduction}
+
+Synthetic gene circuits provide a way to investigate how interactions
+between genes and proteins generate complex cellular behaviour.
+Biological oscillators produce repeated changes in protein
+concentrations and are involved in processes including cell-cycle
+regulation and cellular signalling. Engineering such circuits can
+help reveal how regulatory networks generate rhythms and how these
+rhythms might be controlled.
+
+Hasty et al.~\cite{hasty2002} proposed a synthetic genetic oscillator
+based on the interaction between two proteins, CI and Lac. Its
+regulatory design combines transcriptional activation and repression
+to produce nonlinear feedback. A central motivation was to investigate
+whether an engineered oscillator could entrain and amplify an existing
+cellular rhythm.
+
+This report examines case 3 of the dimensionless model in
+Hasty et al.~\cite{hasty2002}, in which the transcriptional activation
+parameter $\alpha$ is varied. Numerical simulations, phase-plane
+analysis and bifurcation analysis are used to identify how activation
+changes the system's steady states and oscillations. The results are
+compared with the theoretical and experimental behaviour of other
+synthetic gene circuits.
+
+% ===========================================================================
+\section{Biological system and model}
+
+The proposed circuit uses two plasmids containing the modified
+$\mathrm{P}_{\mathrm{RM}}$ promoter. One controls expression of the
+\textit{cI} gene, which produces CI, and the other controls expression
+of the \textit{lac} gene, which produces Lac. The promoter is based on
+the $\lambda$-phage regulatory system and is configured to respond to
+both proteins.
+
+CI dimers bind to the operator sites and activate transcription.
+Binding at $\mathrm{OR2}$ increases transcription, while the relative
+binding affinity at $\mathrm{OR2}$ and $\mathrm{OR1}$ is represented
+by $\sigma$. Lac forms tetramers that bind to the modified
+$\mathrm{OR3}^{*}$ region and repress transcription. Thus, CI
+promotes protein production while Lac inhibits it. Because both
+plasmids share the same promoter architecture, the two proteins are
+produced through the same regulatory function.
+
+After assuming that protein multimerisation and DNA-binding
+reactions equilibrate rapidly relative to transcription and
+degradation, Hasty et al.~\cite{hasty2002} obtained the dimensionless
+model
+\begin{align}
+  \frac{dx}{dt} &= f(x,y)-\gamma_x x,
+  \label{eq:x}\\
+  \tau_y\frac{dy}{dt} &= f(x,y)-\gamma_y y,
+  \label{eq:y}\\
+  f(x,y) &=
+  \frac{1+x^2+\alpha\sigma x^4}
+  {(1+x^2+\sigma x^4)(1+y^4)}.
+  \label{eq:f}
+\end{align}
+Here, $x$ and $y$ are the dimensionless concentrations of CI and
+Lac monomers, respectively, and $t$ is dimensionless time. The
+shared function $f(x,y)$ describes transcriptional production.
+
+The terms $x^2$ and $x^4$ represent contributions from CI dimers
+binding at the promoter operator sites. The parameter $\alpha$
+sets the increase in transcription associated with CI activation
+when a CI dimer is bound at $\mathrm{OR2}$. It therefore represents
+the strength of promoter activation and is the control parameter
+investigated in this report. The parameter $\sigma$ is the binding
+affinity of a CI dimer at $\mathrm{OR2}$ relative to $\mathrm{OR1}$.
+The denominator accounts for the different promoter binding states
+and the repression due to Lac tetramers; the factor $1+y^4$
+represents Lac binding to the modified operator region.
+
+The terms $\gamma_x x$ and $\gamma_y y$ describe first-order
+degradation of CI and Lac. The timescale parameter $\tau_y$
+slows the Lac response relative to CI. In the proposed design,
+the different plasmid copy-number arrangements provide a biological
+basis for this timescale difference. The degradation rates are
+also experimentally tunable: CI degradation can be altered using
+temperature-sensitive CI857, while Lac regulation can be modified
+using IPTG.
+
+The model assumes rapid binding equilibria, constant plasmid
+copy numbers, homogeneous protein concentrations and deterministic
+dynamics. It does not explicitly represent mRNA, stochastic
+transcription, cell growth or cell-to-cell variability. These
+simplifications make the regulatory dynamics easier to analyse,
+but limit the model's ability to predict the behaviour of an
+individual living cell.
+
+\begin{table}[!htbp]
+  \centering
+  \small
+  \caption{Parameters used in the dimensionless CI--Lac model.
+  Values are taken from Hasty et al.~\cite{hasty2002}. The
+  activation parameter $\alpha$ is varied, while the remaining
+  parameters are held fixed.}
+  \label{tab:params}
+  \begin{tabular}{@{}lllp{0.40\textwidth}@{}}
+    \toprule
+    Symbol & Value used & Source & Meaning \\
+    \midrule
+    $\alpha$   & 2--20 (paper: 11) & Table I
+      & Transcriptional enhancement associated with CI activation at OR2. \\
+    $\sigma$   & 2 & Table I
+      & Binding affinity of a CI dimer at OR2 relative to OR1. \\
+    $\gamma_x$ & 0.105 & Fig.~2 caption
+      & First-order degradation rate of CI. \\
+    $\gamma_y$ & 0.036 & Fig.~2d
+      & First-order degradation rate of Lac. \\
+    $\tau_y$   & 5 & p.~2
+      & Relative timescale of the Lac response. \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{3pt}
+  \footnotesize
+  Concentration scalings are $X\,[\mathrm{nM}]\approx8x$ and
+  $Y\,[\mathrm{nM}]\approx84y$. Real time in minutes is
+  approximately $t/20$.
+\end{table}
+
+% ===========================================================================
+\section{Comparison with the literature}
+
+Synthetic genetic oscillators demonstrate how regulatory
+architecture determines the behaviour of engineered cells.
+The CI--Lac design combines activation and repression, whereas
+several influential circuits use different feedback structures.
+
+The repressilator of Elowitz and Leibler~\cite{elowitz2000} is
+a three-gene ring in which each gene represses the next. The
+resulting sequence of inhibitory interactions can generate
+oscillations, and the circuit provided an early experimental
+demonstration of a synthetic genetic oscillator. In contrast,
+the CI--Lac model uses positive as well as negative regulation.
+Its activation parameter therefore provides an additional means
+of changing the stability of the system. The toggle switch of
+Gardner et al.~\cite{gardner2000} uses mutual repression,
+but produces two alternative stable expression states rather
+than a periodic rhythm. It is relevant because it demonstrates
+how nonlinear feedback can create state-dependent behaviour,
+a feature that also appears in the CI--Lac model's bistable
+parameter range.
+
+Stricker et al.~\cite{stricker2008} provide a closer experimental
+comparison. Their tunable activator--repressor oscillator
+demonstrated that adjusting feedback strengths and timescales
+can produce sustained gene-expression oscillations. This is
+consistent with the design principle behind the CI--Lac model:
+oscillatory behaviour depends not only on negative feedback,
+but also on the strength and timing of activation and repression.
+However, Stricker et al.\ experimentally constructed and measured
+their circuit, whereas the CI--Lac system analysed here is a
+theoretical design.
+
+Later work has shown that the performance of synthetic
+oscillators depends strongly on noise and circuit implementation.
+Potvin-Trottier et al.~\cite{potvin2016} revisited the repressilator
+and modified its design to reduce error propagation. Their
+experiments produced more regular oscillations and sustained
+synchrony across generations, showing that circuit architecture
+can improve robustness even without adding more regulatory
+components. This limits what can be concluded from a deterministic
+model alone: a stable mathematical limit cycle does not guarantee
+precise oscillations in a population of cells.
+
+Reviews of synthetic dynamic circuits also highlight the
+development of new regulatory parts and methods for improving
+tunability and robustness~\cite{sowa2015,xia2019}. Comparative
+analysis of synthetic genetic oscillators further shows how
+circuit architecture and parameter selection influence their
+dynamical behaviour~\cite{purcell2010}. More recent work has
+considered how synthetic switches and oscillators can be designed
+to control transitions between cellular states and how these
+behaviours can be investigated experimentally and computationally~\cite{barberis2021}. These developments extend the original
+focus on simple transcription-factor networks towards circuits
+that can be tuned and integrated with more complex cellular
+processes.
+
+The CI--Lac model is therefore useful as a compact theoretical
+example of how activation strength changes oscillator dynamics.
+Its advantage is that the effect of $\alpha$ can be studied
+directly through equilibrium stability and bifurcations. Its
+limitations include the predicted coexistence of stable states:
+within the bistable region, a stable equilibrium and a stable
+limit cycle exist at the same parameter values. The eventual
+behaviour therefore depends on the initial protein concentrations
+and the basin of attraction in which the system starts. The model
+also omits stochastic effects that influence real gene-expression
+networks.
+
+% ===========================================================================
+\section{Temporal dynamics}
+
+The simulations use the parameter values in
+Table~\ref{tab:params}, with $\sigma=2$, $\gamma_x=0.105$,
+$\gamma_y=0.036$ and $\tau_y=5$. The activation parameter
+was varied across $\alpha=4$, $11$, $15$ and $18$ to sample
+steady-state, oscillatory and bistable regimes. These values
+were selected relative to the bifurcations identified below:
+$\alpha=4$ is below the first Hopf point, $\alpha=11$ lies
+between the two Hopf points, $\alpha=15$ lies between the
+second Hopf point and the fold of limit cycles, and
+$\alpha=18$ is above the fold.
+
+Figure~\ref{fig:timeseries} shows the resulting time courses.
+At $\alpha=4$, both proteins approach a stable equilibrium.
+The initial transient decays because protein production and
+degradation balance at the steady state. At $\alpha=11$,
+the equilibrium is unstable and the trajectory approaches
+a stable limit cycle. CI activation increases production,
+followed by a delayed rise in Lac. Lac repression then
+reduces production, while degradation lowers Lac and allows
+the next cycle to begin.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig1_timeseries.pdf}
+  \caption{Time courses of CI (top row, $x$, blue) and Lac
+  (bottom row, $y$, orange) for (a) $\alpha=4$, (b)
+  $\alpha=11$, (c) $\alpha=15$ and (d) $\alpha=18$.
+  All panels use $\sigma=2$, $\gamma_x=0.105$,
+  $\gamma_y=0.036$ and $\tau_y=5$, with the main trajectory
+  starting at $(x,y)=(0.3,2.0)$. In panel (c), the dashed
+  black trajectory starts at $(1.31,2.95)$ to show the
+  alternative attractor. Dotted grey lines indicate the
+  steady state. Simulations use LSODA over
+  $0\leq t\leq1500$.}
+  \label{fig:timeseries}
+\end{figure}
+
+At $\alpha=15$, two initial conditions approach different
+long-term states: one converges to a stable limit cycle and
+the other to a stable equilibrium. This is bistability, in
+which the same parameter values support two stable attractors.
+At $\alpha=18$, the trajectory converges to a steady state.
+Stronger activation therefore does not simply produce
+stronger oscillations; beyond a further stability transition,
+the oscillatory attractor is lost.
+
+To examine changes in the stable oscillations more closely,
+Fig.~\ref{fig:variation}(a) compares representative cycles
+at $\alpha=7$, $9$, $11$, $13$, $15$ and $16.5$. The
+cycles are shifted so that their CI maxima coincide.
+Increasing $\alpha$ changes the waveform, with CI peaks
+becoming sharper as the nonlinear activation response
+strengthens. Lac responds more slowly because $\tau_y=5$,
+so its concentration lags behind changes in CI.
+
+Figure~\ref{fig:variation}(b) shows that the period increases
+across the plotted oscillatory range, from approximately
+121 to 162 dimensionless time units. Since real time is
+approximately $t/20$ minutes, this corresponds to periods
+of roughly 6.1 to 8.1 minutes. At $\alpha=11$, the calculated
+period is approximately 139.5 dimensionless time units,
+or about 7 minutes. The corresponding CI concentration
+range is approximately 3--13 nM using the scaling
+$X\,[\mathrm{nM}]\approx8x$.
+
+The open circle marks the Hopf-period estimate at HB1.
+Figure~\ref{fig:variation}(c) shows the CI amplitude,
+$x_{\max}-x_{\min}$. It rises from zero at HB1, reaches
+a maximum around $\alpha\approx16$, and then decreases
+as the stable cycle approaches the fold of limit cycles (LPC).
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig2_variation.pdf}
+  \caption{Dependence of the stable oscillation on $\alpha$,
+  with $\sigma=2$, $\gamma_x=0.105$, $\gamma_y=0.036$
+  and $\tau_y=5$. (a) One cycle of CI concentration for
+  $\alpha=7$, $9$, $11$, $13$, $15$ and $16.5$, shifted
+  to align the CI maxima at $t=0$. (b) Oscillation period;
+  the open circle gives the Hopf-period estimate at HB1
+  ($T=121.45$ dimensionless time units). (c) CI amplitude,
+  $x_{\max}-x_{\min}$. Vertical dotted lines mark HB1
+  ($\alpha=6.006$), HB2 ($\alpha=13.078$) and the fold
+  of limit cycles (LPC, $\alpha=16.604$).}
+  \label{fig:variation}
+\end{figure}
+
+% ===========================================================================
+\section{Phase-plane analysis}
+
+The phase plane plots Lac concentration against CI
+concentration. The $x$-nullcline is defined by
+$f(x,y)-\gamma_xx=0$, where CI production balances
+CI degradation. The $y$-nullcline is defined by
+$f(x,y)-\gamma_yy=0$, where Lac production balances
+Lac degradation. Their intersection is the steady state.
+
+Figure~\ref{fig:phase} compares $\alpha=4$, $11$, $15$
+and $18$. In all four panels, the steady state lies
+between the two knees of the folded CI nullcline. The
+corresponding steady-state concentrations are
+$x^*=0.75$, $0.93$, $1.01$ and $1.06$, respectively.
+The lower and upper knees occur at approximately
+$x=0.63$ and $x=0.90$ for $\alpha=4$;
+$x=0.39$ and $x=1.14$ for $\alpha=11$;
+$x=0.35$ and $x=1.16$ for $\alpha=15$; and
+$x=0.33$ and $x=1.17$ for $\alpha=18$.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig3_phase_planes.pdf}
+  \caption{Phase planes for (a) $\alpha=4$, (b) $\alpha=11$,
+  (c) $\alpha=15$ and (d) $\alpha=18$, with
+  $\sigma=2$, $\gamma_x=0.105$, $\gamma_y=0.036$
+  and $\tau_y=5$. Blue and orange curves are the CI and
+  Lac nullclines, respectively; their intersections are
+  equilibria. Grey streamlines show the vector-field
+  direction. Filled and open circles indicate stable and
+  unstable equilibria, respectively. Thick black curves
+  show stable limit cycles, while dashed black curves
+  show unstable cycles. Green trajectories illustrate
+  the resulting flow from selected initial conditions.
+  The steady state lies between the two knees of the
+  CI nullcline in each panel.}
+  \label{fig:phase}
+\end{figure}
+
+Being between the knees places the steady state in the
+region where CI self-activation contributes to the local
+feedback. However, this position does not by itself
+determine stability. Stability depends on whether the
+activating effect outweighs the damping introduced by
+Lac regulation and protein degradation. The Jacobian
+trace summarises this local balance: it is negative at
+$\alpha=4$ ($\mathrm{tr}(J)\approx-0.026$), positive at
+$\alpha=11$ ($\mathrm{tr}(J)\approx+0.005$), and negative
+again at $\alpha=15$ ($\mathrm{tr}(J)\approx-0.005$).
+The steady state is therefore stable, unstable and stable
+in the first three cases, respectively. The change in
+trace sign is consistent with the Hopf transitions
+identified in the bifurcation analysis.
+
+At $\alpha=4$, trajectories approach the stable steady
+state, as expected from the time series. At $\alpha=11$,
+the steady state is unstable and trajectories approach
+a stable limit cycle. At $\alpha=15$, a stable equilibrium
+and a stable limit cycle are both present. An unstable
+limit cycle separates their basins of attraction, so
+initial conditions on opposite sides of this boundary
+approach different attractors. At $\alpha=18$, the
+stable steady state remains, but the stable oscillatory
+solution has disappeared following the fold of limit cycles.
+
+The geometry also helps explain the shape of the
+oscillations. Because CI is on the horizontal axis,
+rapid changes in CI appear as nearly horizontal stretches
+of a trajectory. The slower Lac response, set by
+$\tau_y=5$, produces the lag between CI and Lac and
+contributes to the slower parts of the cycle. In a
+population, the unstable cycle would act as a threshold:
+cells with different initial protein concentrations
+could settle into different expression patterns despite
+sharing the same circuit parameters.
+
+% ===========================================================================
+\section{Bifurcation analysis in \texorpdfstring{$\alpha$}{alpha}}
+
+The bifurcation diagram in Fig.~\ref{fig:bif}(a) shows
+how the steady state and periodic solutions change as
+$\alpha$ varies, with the other parameters fixed.
+At HB1, the first Hopf bifurcation
+($\alpha\approx6.006$), a supercritical Hopf bifurcation
+destabilises the steady state and a stable limit cycle
+emerges continuously from zero amplitude. The period
+at onset is approximately 121.45 dimensionless time units.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig4_bifurcation.pdf}
+  \caption{Bifurcation structure of the CI--Lac model.
+  (a) One-parameter diagram at $\gamma_y=0.036$,
+  with $\sigma=2$, $\gamma_x=0.105$ and $\tau_y=5$.
+  The black curve is the steady-state value $x^*$,
+  solid when stable and dashed when unstable. Blue
+  curves show the maximum and minimum CI concentrations
+  on stable (solid) and unstable (dashed) periodic
+  solutions. Squares mark HB1 ($\alpha=6.006$,
+  supercritical) and HB2 ($\alpha=13.078$,
+  subcritical). The two triangles at the upper and
+  lower ends of the fold-of-cycles branch mark the
+  LPC ($\alpha=16.604$). Shading distinguishes the
+  steady-state-only (SS), oscillation-only (OSC) and
+  bistable (OSC+SS) regions. (b) Two-parameter diagram
+  in $(\alpha,\gamma_y)$ for $\sigma=2$,
+  $\gamma_x=0.105$ and $\tau_y=5$. The black curves
+  are Hopf bifurcations (solid, supercritical; dashed,
+  subcritical), and the orange curve is the fold of
+  limit cycles. The dotted blue line marks the
+  $\gamma_y=0.036$ slice used in panel (a).}
+  \label{fig:bif}
+\end{figure}
+
+At HB2, the second Hopf bifurcation
+($\alpha\approx13.078$), a subcritical Hopf bifurcation
+makes the steady state stable again and an unstable
+limit cycle is present. The stable periodic solution
+persists beyond HB2, so the interval between HB2 and
+the fold of limit cycles contains both a stable steady
+state and a stable oscillation. The unstable cycle
+separates their basins of attraction. At the LPC
+($\alpha\approx16.604$), the stable and unstable cycles
+collide and disappear. The stable oscillation therefore
+ends at a finite amplitude rather than shrinking
+continuously to zero.
+
+This sequence produces hysteresis. When $\alpha$ is
+increased from the steady-state region, oscillations
+emerge at HB1 and persist beyond HB2 until the LPC.
+When $\alpha$ is decreased from above the LPC, the
+system remains at the stable steady state until HB2
+is crossed in the downward direction. Oscillations
+then appear and persist as $\alpha$ decreases towards
+HB1. Within the interval where both attractors coexist,
+the long-term behaviour depends on the initial condition
+and parameter history.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig5_hysteresis.pdf}
+  \caption{Numerical hysteresis sweep in $\alpha$ for
+  $\sigma=2$, $\gamma_x=0.105$, $\gamma_y=0.036$ and
+  $\tau_y=5$. The parameter was swept upwards from
+  $\alpha=4$ to $20$ and then downwards from $20$ to $4$,
+  using steps of 0.1 and refined steps of 0.01 between
+  $\alpha=16.5$ and $16.7$. Each simulation was initialised
+  using the final state of the preceding run. (a) CI
+  oscillation amplitude, $x_{\max}-x_{\min}$, across
+  the full sweep. (b) Maximum and minimum CI concentrations
+  in the bistable interval. Blue upward triangles indicate
+  the increasing-$\alpha$ sweep; green downward triangles
+  indicate the decreasing-$\alpha$ sweep. Grey curves
+  show the computed branches from Fig.~\ref{fig:bif}(a),
+  with solid and dashed lines indicating stable and
+  unstable solutions, respectively. The increasing sweep
+  retains oscillations until $\alpha=16.60$, with the
+  steady state reached at $\alpha=16.61$. The decreasing
+  sweep remains at the steady state at $\alpha=13.1$,
+  with oscillations present by $\alpha=13.0$.}
+  \label{fig:hysteresis}
+\end{figure}
+
+Figure~\ref{fig:hysteresis} shows the numerical hysteresis
+sweep and its agreement with the computed solution branches.
+For each parameter value, the final state of the preceding
+simulation was used as the next initial condition. The
+increasing sweep therefore follows the stable oscillatory
+branch until the fold of limit cycles: oscillations remain
+at $\alpha=16.60$ but have disappeared by $\alpha=16.61$.
+On the decreasing sweep, the system remains at the stable
+steady state at $\alpha=13.1$, but oscillations are present
+by $\alpha=13.0$. This is consistent with crossing HB2
+at $\alpha=13.078$. The two sweeps agree outside the
+bistable interval, approximately
+$13.078<\alpha<16.604$.
+
+The sweep points were compared with the independently
+computed branches. Cycle maxima and minima agreed to
+within $4\times10^{-4}$, while steady-state values agreed
+to within $10^{-5}$. This agreement supports the numerical
+continuation results. The sweep is nevertheless a
+finite-time numerical procedure rather than a direct
+measurement of the bifurcation points: the parameter
+step size and convergence criterion limit the precision
+with which a transition can be identified from the sweep
+alone.
+
+Figure~\ref{fig:bif}(b) shows the Hopf and fold-of-cycles
+curves in the $(\alpha,\gamma_y)$ plane. This is the
+two-parameter continuation for case 3, with $\alpha$
+and $\gamma_y$ varied while $\sigma$, $\gamma_x$ and
+$\tau_y$ remain fixed. The fixed slice at
+$\gamma_y=0.036$ corresponds to Fig.~\ref{fig:bif}(a).
+The topology is consistent with the parameter-space
+structure reported by Hasty et al., particularly
+Fig.~2(b) and Fig.~2(c)~\cite{hasty2002}. The analysis
+reproduces the change in Hopf criticality and the
+associated fold-of-cycles structure. However, the
+generalised Hopf transition was not located precisely:
+near the upper part of the Hopf curve, around
+$\gamma_y\approx0.0373$, the small-cycle test was
+not sufficient to determine criticality reliably.
+
+The choice $\gamma_y=0.036$ follows the value used
+for the relevant Hasty et al. parameter study, as
+indicated in Fig.~2(d) of that paper. It also places
+the selected parameter set relatively close to the
+Hopf boundary in the two-parameter diagram. The
+approximately 1.9\% separation is a limited design
+margin: modest parameter variation could therefore
+alter the qualitative dynamics. This is important
+when considering whether a predicted oscillatory
+regime would remain reliable under biological
+variability.
+
+At $\alpha=11$, the calculated period is approximately
+139.5 dimensionless time units, equivalent to about
+7 minutes under the model's time scaling. Hasty et al.
+report a period of approximately 147 dimensionless
+time units for the corresponding oscillatory regime.
+The difference is around five per cent. Since the
+parameter values used here are the same as those
+reported for the comparison, this discrepancy cannot
+be explained by deliberately selecting different
+parameter values. It may reflect numerical
+implementation, convergence criteria or the
+approximate reading of the published result; the
+available information does not establish a single
+cause.
+
+For oscillator design, the interval between HB1 and
+HB2 is attractive because it supports a stable cycle
+without a competing stable steady state. A design
+should nevertheless avoid operating too close to
+either Hopf boundary, where parameter variation could
+change the qualitative behaviour. The bistable interval
+is less predictable because the outcome depends on
+initial conditions and parameter history.
+
+The identified bifurcation values are summarised in
+Table~\ref{tab:bif}.
+
+\begin{table}[!htbp]
+  \centering
+  \small
+  \caption{Numerically identified bifurcation points as
+  $\alpha$ is varied. HB1 and HB2 are the first and
+  second Hopf bifurcations, respectively; LPC is a
+  fold of limit cycles.}
+  \label{tab:bif}
+  \begin{tabular}{@{}lccl@{}}
+    \toprule
+    Point & $\alpha$ & Period at onset & Type \\
+    \midrule
+    HB1 & 6.006  & 121.45 & Supercritical Hopf \\
+    HB2 & 13.078 & 120.42 & Subcritical Hopf \\
+    LPC & 16.604 & --     & Fold of limit cycles \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% ===========================================================================
+\FloatBarrier
+\section{Conclusion}
+
+The CI--Lac model demonstrates how transcriptional
+activation can control the transition between steady
+protein expression and sustained oscillations. At low
+$\alpha$, the system approaches a stable equilibrium.
+At intermediate values, it supports a stable limit
+cycle, while at higher values a bistable interval
+appears before the oscillatory solution disappears
+at a fold of limit cycles.
+
+The phase planes show that the steady state lies
+between the knees of the CI nullcline in each
+representative case. Its stability changes according
+to the balance between CI self-activation and Lac
+damping, as captured by the Jacobian trace. The
+bifurcation diagram identifies the Hopf transitions
+and the fold of limit cycles that organise these
+different behaviours. The hysteresis sweep provides
+a further numerical check of the predicted coexistence
+of stable states and the parameter-history dependence
+of the system.
+
+The model remains a simplified deterministic
+description. Stochastic gene expression, cell-to-cell
+variability, growth and additional biochemical delays
+could affect the reliability of oscillations in living
+cells. Experimental construction and measurement of
+the proposed CI--Lac circuit would therefore be
+needed to establish whether the predicted regimes
+can be realised biologically.
+
+% ===========================================================================
+
+
+\bibliography{refs}
+\label{main-end}
+
+% ===========================================================================
+\clearpage
+\appendix
+\section{Numerical methods}
+
+The numerical analysis was implemented in Python using
+SciPy. The model equations and analytic Jacobian were
+implemented in \texttt{code/hasty.py}. Time-domain
+simulations used
+\texttt{scipy.\allowbreak integrate.\allowbreak solve\_ivp} with the LSODA
+method, relative tolerance $10^{-9}$ and absolute
+tolerance $10^{-11}$. The initial condition for the
+representative time-course simulations was
+$(x,y)=(0.3,2.0)$. This common starting point was
+selected to compare the transient and long-term
+behaviour across activation values; it was not intended
+to represent a fitted intracellular concentration.
+
+The fixed parameters were
+$\sigma=2$, $\gamma_x=0.105$, $\gamma_y=0.036$ and
+$\tau_y=5$. The value $\gamma_y=0.036$ was selected
+to match the parameter study in Hasty et al.~\cite{hasty2002}.
+The activation values were chosen to sample the
+different dynamical regimes relative to the calculated
+bifurcations: $\alpha=4$ is below HB1, $\alpha=11$
+is between HB1 and HB2, $\alpha=15$ is between HB2
+and LPC, and $\alpha=18$ is above LPC.
+
+\subsection{Equilibria and stability}
+
+At an equilibrium, both derivatives in
+Eqs.~\ref{eq:x}--\ref{eq:y} are zero. Therefore,
+\[
+  f(x^*,y^*)=\gamma_xx^*=\gamma_yy^*,
+\]
+which gives
+\[
+  y^*=\frac{\gamma_x}{\gamma_y}x^*.
+\]
+Substituting this relation into the production function
+allows $\alpha$ to be expressed as a function of
+$x^*$. Since $\alpha$ enters the numerator of
+Eq.~\ref{eq:f} linearly, this gives a closed-form
+parameterisation $\alpha(x^*)$. The resulting branch
+is monotonic over the range studied, giving one
+equilibrium for each value of $\alpha$.
+
+The analytic Jacobian was evaluated along this
+equilibrium branch. Its eigenvalues were used to
+classify each equilibrium as stable or unstable.
+The analytic Jacobian was also checked against the
+numerical Jacobian supplied by the pySEMTM0009
+course tools~\cite{pysemtm0009}. The two calculations
+were compared at representative states as part of
+the numerical tests.
+
+\subsection{Hopf bifurcations}
+
+Hopf points were identified along the equilibrium
+branch by locating zeros of the Jacobian trace,
+subject to a positive Jacobian determinant. A
+bracketing root finder (\texttt{brentq}) was used
+to refine the parameter values. At a Hopf point,
+the eigenvalues form a purely imaginary conjugate
+pair. The angular frequency is
+\[
+  \omega=\sqrt{\det(J)},
+\]
+and the corresponding linearised period is
+\[
+  T_{\mathrm{H}}=\frac{2\pi}{\omega}.
+\]
+The criticality of each Hopf point was assessed by
+examining the small-amplitude periodic solutions
+on either side of the bifurcation. A stable cycle
+emerging where the equilibrium becomes unstable
+indicates a supercritical Hopf bifurcation. An
+unstable cycle associated with a still-stable
+equilibrium indicates subcritical behaviour.
+
+\subsection{Periodic solutions and the return map}
+
+Periodic solutions were calculated using a
+Poincar\'e return map. The section was chosen as
+$y=y^*$ with $x>x^*$, and crossings were counted
+in the upward direction. For a starting point
+$(s,y^*)$ on this section, the trajectory was
+integrated until its next upward crossing. The
+resulting CI coordinate defines the return map
+$P(s)$. A periodic orbit corresponds to a fixed
+point satisfying
+\[
+  P(s)-s=0.
+\]
+The function $P(s)-s$ was evaluated over a range
+of initial section coordinates. Sign changes were
+bracketed and refined using \texttt{brentq} to
+locate periodic solutions.
+
+The stability of each cycle was determined from
+the local slope of the return map. A fixed point
+with $|P'(s)|<1$ is attracting on the section,
+whereas one with $|P'(s)|>1$ is repelling.
+This procedure can identify stable and unstable
+periodic orbits, including the unstable cycle
+that separates the basins of attraction in the
+bistable regime.
+
+\subsection{Fold of limit cycles}
+
+The fold of limit cycles was located by tracking
+the return-map function as $\alpha$ varied.
+Beyond the subcritical Hopf point, stable and
+unstable periodic solutions coexist. At the fold,
+these two solutions merge and disappear. Numerically,
+the maximum of $P(s)-s$ was tracked as the parameter
+changed. The fold occurs when this maximum reaches
+zero. The parameter value was refined by bisection.
+This provides an estimate of the LPC at
+$\alpha=16.604$ for the selected fixed parameters.
+
+\subsection{Two-parameter bifurcation diagram}
+
+The two-parameter diagram was calculated by varying
+$\alpha$ and $\gamma_y$ while holding
+$\sigma=2$, $\gamma_x=0.105$ and $\tau_y=5$ fixed.
+Hopf points were located on a grid in $\gamma_y$
+with a step size of 0.0001. Hopf criticality and
+the fold of limit cycles were then tracked along
+the upper Hopf branch using a $\gamma_y$ step
+of 0.0002.
+
+The upper Hopf branch was found to be subcritical
+up to at least $\gamma_y=0.03722$. Near the upper
+part of the Hopf curve, around
+$\gamma_y\approx0.0373$, the small-cycle test
+could not reliably resolve the criticality. The
+generalised Hopf transition was therefore not
+located precisely and is not reported as a
+numerically determined point.
+
+\subsection{Hysteresis sweep}
+
+The hysteresis sweep was performed by stepping
+$\alpha$ from 4 to 20 and then from 20 back to 4.
+The step size was 0.1, with a refined step of
+0.01 between $\alpha=16.5$ and $\alpha=16.7$,
+where the stable and unstable cycles approach
+one another near the fold.
+
+Each simulation was initialised using the final
+state of the preceding simulation. The dynamics
+were integrated in chunks of 1400 dimensionless
+time units, approximately ten oscillation periods.
+After each chunk, the CI amplitude was compared
+with its value after the preceding chunk. A run
+was treated as converged when the amplitude
+changed by less than $10^{-3}$ per chunk, with
+a maximum of 40 chunks.
+
+To prevent numerical convergence onto an unstable
+steady state during the sweep, a state lying
+within 0.005 of the steady state was displaced
+to a distance of 0.005. This displacement acts
+as a numerical noise floor. It is smaller than
+the unstable cycle immediately above HB2 and
+therefore does not force an early transition
+across the unstable-cycle boundary.
+
+The sweep results were compared with the
+independently calculated equilibrium and
+periodic-orbit branches. The cycle maxima and
+minima agreed with the computed branches to
+within $4\times10^{-4}$, and steady-state values
+agreed to within $10^{-5}$.
+
+\subsection{Numerical validation and reproducibility}
+
+The implementation was tested using hand-calculated
+rates, equilibrium checks and comparisons between
+the analytic and numerical Jacobians. The
+equilibrium parameterisation was also compared
+with the pySEMTM0009 \texttt{continue\_equilibria}
+routine, with agreement in $\alpha(x^*)$ to
+approximately $10^{-13}$.
+
+Periodic solutions were independently compared
+with the course package's
+\texttt{continue\_\allowbreak periodic\_\allowbreak orbit} shooting
+implementation. Across 53 activation values,
+the return-map and shooting calculations agreed
+to within 0.001\% in period and
+$3\times10^{-4}$ in the maximum and minimum
+CI concentrations.
+
+The analysis was organised into the following
+scripts: \texttt{hasty.py} contains the model,
+Jacobian, equilibrium calculations, nullclines,
+simulations, Hopf calculations, periodic-orbit
+calculations and fold detection;
+\texttt{test\_hasty.py} contains the numerical
+tests; \texttt{make\_figures.py} generates the
+figures and numerical results; and
+\texttt{check\_\allowbreak against\_\allowbreak course\_\allowbreak tools.py}
+performs the independent comparisons with the
+course implementation. The figure-generation
+script writes PDF and 300-dpi PNG versions of
+the figures, together with a JSON file containing
+the numerical results.
+
+\section{Code}\label{app:code}
+
+All code used to produce the figures and numbers in this report is available at
+\begin{center}\href{https://github.com/LoganSmithLES/Mathematical-Modelling-in-Biology-Medicine-and-Public-Health-Coursework-2}{\nolinkurl{github.com/LoganSmithLES/}\\ \nolinkurl{Mathematical-Modelling-in-Biology-Medicine-and-Public-Health-Coursework-2}}\end{center}
+Running \texttt{python code/make\_figures.py} from the repository folder reproduces every figure and number in the main text; \texttt{requirements.txt} lists the package versions used.
+
+\end{document}

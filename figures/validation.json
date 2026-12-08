@@ -1,0 +1,548 @@
+{
+ "equilibrium_branch": {
+  "points": 322,
+  "alpha_range": [
+   4.0,
+   19.973808870743312
+  ],
+  "max_alpha_mismatch": 2.4868995751603507e-14
+ },
+ "stable_cycles": {
+  "compared": 53,
+  "all_stable_in_course_tool": true,
+  "max_relative_period_difference": 4.295116661583488e-08,
+  "max_abs_x_extreme_difference": 0.00023413127966298575,
+  "rows": [
+   {
+    "alpha": 11.0,
+    "course_stable": true,
+    "course_period": 139.50276284398433,
+    "my_period": 139.5027654033999,
+    "course_xmax": 1.6790089782858606,
+    "my_xmax": 1.6790096739377625,
+    "course_xmin": 0.38606146685437,
+    "my_xmin": 0.3860512905205999
+   },
+   {
+    "alpha": 10.804166666666667,
+    "course_stable": true,
+    "course_period": 138.79488333515118,
+    "my_period": 138.79488405901984,
+    "course_xmax": 1.6599734855589567,
+    "my_xmax": 1.659973506166938,
+    "course_xmin": 0.3906204053988996,
+    "my_xmin": 0.3906173140673695
+   },
+   {
+    "alpha": 10.608333333333333,
+    "course_stable": true,
+    "course_period": 138.0876602605664,
+    "my_period": 138.08766073874287,
+    "course_xmax": 1.6404952306178842,
+    "my_xmax": 1.6405096072526841,
+    "course_xmin": 0.39544094834161614,
+    "my_xmin": 0.3954384050163251
+   },
+   {
+    "alpha": 10.4125,
+    "course_stable": true,
+    "course_period": 137.3806794583269,
+    "my_period": 137.38068028078885,
+    "course_xmax": 1.6205341666642799,
+    "my_xmax": 1.6205966777469711,
+    "course_xmin": 0.40053106859759025,
+    "my_xmin": 0.4005292150982587
+   },
+   {
+    "alpha": 10.216666666666667,
+    "course_stable": true,
+    "course_period": 136.67354460022506,
+    "my_period": 136.67354581207826,
+    "course_xmax": 1.6002002394171506,
+    "my_xmax": 1.6002117858983604,
+    "course_xmin": 0.4059179326205391,
+    "my_xmin": 0.40590686515104313
+   },
+   {
+    "alpha": 10.020833333333334,
+    "course_stable": true,
+    "course_period": 135.96587889675587,
+    "my_period": 135.96588022461358,
+    "course_xmax": 1.5793207806826919,
+    "my_xmax": 1.579327160958228,
+    "course_xmin": 0.4116012766611446,
+    "my_xmin": 0.41159054253619737
+   },
+   {
+    "alpha": 9.825,
+    "course_stable": true,
+    "course_period": 135.25732635472565,
+    "my_period": 135.25732736804156,
+    "course_xmax": 1.5578670105659749,
+    "my_xmax": 1.5579142632088483,
+    "course_xmin": 0.41760758975687445,
+    "my_xmin": 0.4176019900051746
+   },
+   {
+    "alpha": 9.629166666666666,
+    "course_stable": true,
+    "course_period": 134.54755538555673,
+    "my_period": 134.54755601066284,
+    "course_xmax": 1.5358708565668775,
+    "my_xmax": 1.5359385768604499,
+    "course_xmin": 0.4239686280700193,
+    "my_xmin": 0.42396595820646804
+   },
+   {
+    "alpha": 9.433333333333334,
+    "course_stable": true,
+    "course_period": 133.83626357623396,
+    "my_period": 133.83626385517573,
+    "course_xmax": 1.5133321360264793,
+    "my_xmax": 1.5133642191255827,
+    "course_xmin": 0.43071157307222463,
+    "my_xmin": 0.4307107423149134
+   },
+   {
+    "alpha": 9.2375,
+    "course_stable": true,
+    "course_period": 133.12318406208,
+    "my_period": 133.1231850711143,
+    "course_xmax": 1.4901335825785573,
+    "my_xmax": 1.4901470494717726,
+    "course_xmin": 0.43786880187909916,
+    "my_xmin": 0.43786886337337133
+   },
+   {
+    "alpha": 9.041666666666666,
+    "course_stable": true,
+    "course_period": 132.40809964373562,
+    "my_period": 132.40809911751933,
+    "course_xmax": 1.4662353073433627,
+    "my_xmax": 1.4662398666734335,
+    "course_xmin": 0.44547879030225307,
+    "my_xmin": 0.445477697340406
+   },
+   {
+    "alpha": 8.845833333333333,
+    "course_stable": true,
+    "course_period": 131.69084547890878,
+    "my_period": 131.69084363219045,
+    "course_xmax": 1.441586647945742,
+    "my_xmax": 1.441587021411556,
+    "course_xmin": 0.4535872179313953,
+    "my_xmin": 0.4535809190129463
+   },
+   {
+    "alpha": 8.65,
+    "course_stable": true,
+    "course_period": 130.97133112290066,
+    "my_period": 130.9713311579978,
+    "course_xmax": 1.4161263730593638,
+    "my_xmax": 1.416125955714406,
+    "course_xmin": 0.4622385191499317,
+    "my_xmin": 0.4622295225265282
+   },
+   {
+    "alpha": 8.454166666666666,
+    "course_stable": true,
+    "course_period": 130.24957466958492,
+    "my_period": 130.24957024885921,
+    "course_xmax": 1.3897812875283573,
+    "my_xmax": 1.3897825992443293,
+    "course_xmin": 0.47148443800439954,
+    "my_xmin": 0.4714842145282721
+   },
+   {
+    "alpha": 8.258333333333333,
+    "course_stable": true,
+    "course_period": 129.5256970000084,
+    "my_period": 129.5256942876565,
+    "course_xmax": 1.3624646475898134,
+    "my_xmax": 1.3624687115769278,
+    "course_xmin": 0.48142476870193146,
+    "my_xmin": 0.4814179677777769
+   },
+   {
+    "alpha": 8.0625,
+    "course_stable": true,
+    "course_period": 128.80000233699405,
+    "my_period": 128.79999680488393,
+    "course_xmax": 1.334071766869442,
+    "my_xmax": 1.3340797070792865,
+    "course_xmin": 0.49212013034669666,
+    "my_xmin": 0.492119698565476
+   },
+   {
+    "alpha": 7.866666666666667,
+    "course_stable": true,
+    "course_period": 128.07298188473126,
+    "my_period": 128.07297774264677,
+    "course_xmax": 1.3044748086958016,
+    "my_xmax": 1.3044883558357085,
+    "course_xmin": 0.5037094505513479,
+    "my_xmin": 0.5037000728862449
+   },
+   {
+    "alpha": 7.670833333333333,
+    "course_stable": true,
+    "course_period": 127.34540331798814,
+    "my_period": 127.34540013490293,
+    "course_xmax": 1.2735139401948128,
+    "my_xmax": 1.2735342028319696,
+    "course_xmin": 0.5163074791236705,
+    "my_xmin": 0.5163001440665973
+   },
+   {
+    "alpha": 7.475,
+    "course_stable": true,
+    "course_period": 126.6183635425463,
+    "my_period": 126.61836309965733,
+    "course_xmax": 1.2409841096862633,
+    "my_xmax": 1.2410123103869015,
+    "course_xmin": 0.5301114922575832,
+    "my_xmin": 0.5301042786835124
+   },
+   {
+    "alpha": 7.279166666666667,
+    "course_stable": true,
+    "course_period": 125.8933943066814,
+    "my_period": 125.89339066900752,
+    "course_xmax": 1.206621491872409,
+    "my_xmax": 1.2066498929050613,
+    "course_xmin": 0.5453692383027857,
+    "my_xmin": 0.5453624217298947
+   },
+   {
+    "alpha": 7.083333333333334,
+    "course_stable": true,
+    "course_period": 125.17254698143464,
+    "my_period": 125.17254189520706,
+    "course_xmax": 1.1700534594799599,
+    "my_xmax": 1.1700680003859525,
+    "course_xmin": 0.5624283570882245,
+    "my_xmin": 0.5624281303967678
+   },
+   {
+    "alpha": 6.8875,
+    "course_stable": true,
+    "course_period": 124.45854497510472,
+    "my_period": 124.45854478540798,
+    "course_xmax": 1.1307031180791152,
+    "my_xmax": 1.1307088771883869,
+    "course_xmin": 0.5818309457455033,
+    "my_xmin": 0.5818305946642365
+   },
+   {
+    "alpha": 6.691666666666666,
+    "course_stable": true,
+    "course_period": 123.75495549256445,
+    "my_period": 123.75495855449344,
+    "course_xmax": 1.0876818253245533,
+    "my_xmax": 1.0876829398886303,
+    "course_xmin": 0.6044280215291666,
+    "my_xmin": 0.6044268844867033
+   },
+   {
+    "alpha": 6.495833333333334,
+    "course_stable": true,
+    "course_period": 123.06637011632348,
+    "my_period": 123.06636779847956,
+    "course_xmax": 1.0393966847176739,
+    "my_xmax": 1.0393966417261085,
+    "course_xmin": 0.6317741275347464,
+    "my_xmin": 0.6317741087787263
+   },
+   {
+    "alpha": 6.3,
+    "course_stable": true,
+    "course_period": 122.39861436426968,
+    "my_period": 122.3986131198777,
+    "course_xmax": 0.9823644842791902,
+    "my_xmax": 0.9823648102238693,
+    "course_xmin": 0.6673156746628197,
+    "my_xmin": 0.6673146732595643
+   },
+   {
+    "alpha": 11.0,
+    "course_stable": true,
+    "course_period": 139.50276284398433,
+    "my_period": 139.5027654033999,
+    "course_xmax": 1.6790089782858606,
+    "my_xmax": 1.6790096739377625,
+    "course_xmin": 0.38606146685437,
+    "my_xmin": 0.3860512905205999
+   },
+   {
+    "alpha": 11.2,
+    "course_stable": true,
+    "course_period": 140.22683748949652,
+    "my_period": 140.22683855327577,
+    "course_xmax": 1.6980299864747121,
+    "my_xmax": 1.6980304494481773,
+    "course_xmin": 0.38164587656338234,
+    "my_xmin": 0.3816377606305588
+   },
+   {
+    "alpha": 11.4,
+    "course_stable": true,
+    "course_period": 140.95253349072934,
+    "my_period": 140.95253412670561,
+    "course_xmax": 1.7166268750253009,
+    "my_xmax": 1.7166442563988336,
+    "course_xmin": 0.3774680934145692,
+    "my_xmin": 0.377464367644468
+   },
+   {
+    "alpha": 11.6,
+    "course_stable": true,
+    "course_period": 141.68035836038194,
+    "my_period": 141.68035830759263,
+    "course_xmax": 1.7347717235469553,
+    "my_xmax": 1.7348664559377893,
+    "course_xmin": 0.3735234327254226,
+    "my_xmin": 0.3735205260035504
+   },
+   {
+    "alpha": 11.8,
+    "course_stable": true,
+    "course_period": 142.41084180750065,
+    "my_period": 142.41084251370285,
+    "course_xmax": 1.7526576244473204,
+    "my_xmax": 1.7527115280794752,
+    "course_xmin": 0.3697993744251296,
+    "my_xmin": 0.3697971853298892
+   },
+   {
+    "alpha": 12.0,
+    "course_stable": true,
+    "course_period": 143.14454527377555,
+    "my_period": 143.1445464773414,
+    "course_xmax": 1.7701816742050989,
+    "my_xmax": 1.7701928809018772,
+    "course_xmin": 0.36628707762093116,
+    "my_xmin": 0.36628676855741926
+   },
+   {
+    "alpha": 12.2,
+    "course_stable": true,
+    "course_period": 143.88205977677117,
+    "my_period": 143.88206203531186,
+    "course_xmax": 1.7873168066800231,
+    "my_xmax": 1.7873213472202336,
+    "course_xmin": 0.3629849103054091,
+    "my_xmin": 0.3629831472261338
+   },
+   {
+    "alpha": 12.4,
+    "course_stable": true,
+    "course_period": 144.62401724933477,
+    "my_period": 144.6240176137773,
+    "course_xmax": 1.8040893066694086,
+    "my_xmax": 1.8041051555659668,
+    "course_xmin": 0.3598966629133199,
+    "my_xmin": 0.35988123517869164
+   },
+   {
+    "alpha": 12.6,
+    "course_stable": true,
+    "course_period": 145.3710835141547,
+    "my_period": 145.37108357956726,
+    "course_xmax": 1.8204737310101053,
+    "my_xmax": 1.8205507426980583,
+    "course_xmin": 0.3569778745308412,
+    "my_xmin": 0.3569779177285296
+   },
+   {
+    "alpha": 12.799999999999999,
+    "course_stable": true,
+    "course_period": 146.12397711629197,
+    "my_period": 146.1239783682551,
+    "course_xmax": 1.8365946792925212,
+    "my_xmax": 1.8366666650816248,
+    "course_xmin": 0.3542816895782396,
+    "my_xmin": 0.35427095759925364
+   },
+   {
+    "alpha": 13.0,
+    "course_stable": true,
+    "course_period": 146.88347380687193,
+    "my_period": 146.8834759855346,
+    "course_xmax": 1.8524515464104316,
+    "my_xmax": 1.8524537886215673,
+    "course_xmin": 0.35176647492108476,
+    "my_xmin": 0.3517601806542231
+   },
+   {
+    "alpha": 13.2,
+    "course_stable": true,
+    "course_period": 147.6504141375911,
+    "my_period": 147.65041436512513,
+    "course_xmax": 1.8677654006915116,
+    "my_xmax": 1.867913795485647,
+    "course_xmin": 0.34944702409734923,
+    "my_xmin": 0.34944681866144184
+   },
+   {
+    "alpha": 13.399999999999999,
+    "course_stable": true,
+    "course_period": 148.42570517543115,
+    "my_period": 148.42570544713166,
+    "course_xmax": 1.8830426828066957,
+    "my_xmax": 1.8830461380257766,
+    "course_xmin": 0.3473354037759465,
+    "my_xmin": 0.34733420557562816
+   },
+   {
+    "alpha": 13.6,
+    "course_stable": true,
+    "course_period": 149.21034483265896,
+    "my_period": 149.21034643556933,
+    "course_xmax": 1.8977692834209337,
+    "my_xmax": 1.8978466498058577,
+    "course_xmin": 0.3454329294811065,
+    "my_xmin": 0.3454276097298624
+   },
+   {
+    "alpha": 13.799999999999999,
+    "course_stable": true,
+    "course_period": 150.0054318723122,
+    "my_period": 150.00543357990452,
+    "course_xmax": 1.9122336548060523,
+    "my_xmax": 1.912306859788774,
+    "course_xmin": 0.34374556452273175,
+    "my_xmin": 0.34373551329319585
+   },
+   {
+    "alpha": 14.0,
+    "course_stable": true,
+    "course_period": 150.81217557582636,
+    "my_period": 150.81217738221142,
+    "course_xmax": 1.9264169887883875,
+    "my_xmax": 1.9264166948946397,
+    "course_xmin": 0.34228373420605596,
+    "my_xmin": 0.34226916268614543
+   },
+   {
+    "alpha": 14.2,
+    "course_stable": true,
+    "course_period": 151.63191938372964,
+    "my_period": 151.63192023947727,
+    "course_xmax": 1.9401063944600385,
+    "my_xmax": 1.9401573464144408,
+    "course_xmin": 0.3410628103311398,
+    "my_xmin": 0.34104433473296547
+   },
+   {
+    "alpha": 14.399999999999999,
+    "course_stable": true,
+    "course_period": 152.46615466023542,
+    "my_period": 152.46615558649353,
+    "course_xmax": 1.9533093799237973,
+    "my_xmax": 1.95350577045176,
+    "course_xmin": 0.3400988505259205,
+    "my_xmin": 0.3400820075281928
+   },
+   {
+    "alpha": 14.6,
+    "course_stable": true,
+    "course_period": 153.31654833139564,
+    "my_period": 153.31654798465811,
+    "course_xmax": 1.9663535017253857,
+    "my_xmax": 1.9664255364394754,
+    "course_xmin": 0.3394247305380643,
+    "my_xmin": 0.33941044636224993
+   },
+   {
+    "alpha": 14.799999999999999,
+    "course_stable": true,
+    "course_period": 154.1849507530431,
+    "my_period": 154.18495061115766,
+    "course_xmax": 1.9788574144348896,
+    "my_xmax": 1.978869295597384,
+    "course_xmin": 0.3390791983813173,
+    "my_xmin": 0.3390675693571958
+   },
+   {
+    "alpha": 15.0,
+    "course_stable": true,
+    "course_period": 155.07341513211173,
+    "my_period": 155.0734132365207,
+    "course_xmax": 1.9907675443813444,
+    "my_xmax": 1.99076861343312,
+    "course_xmin": 0.3391139036776235,
+    "my_xmin": 0.33910546915831896
+   },
+   {
+    "alpha": 15.2,
+    "course_stable": true,
+    "course_period": 155.9841646372403,
+    "my_period": 155.98416325920488,
+    "course_xmax": 2.002000090765744,
+    "my_xmax": 2.002023286482803,
+    "course_xmin": 0.339601507197075,
+    "my_xmin": 0.3395967993266294
+   },
+   {
+    "alpha": 15.399999999999999,
+    "course_stable": true,
+    "course_period": 156.91951935927204,
+    "my_period": 156.91951900598144,
+    "course_xmax": 2.0124209368728585,
+    "my_xmax": 2.012492020221303,
+    "course_xmin": 0.3406475973573938,
+    "my_xmin": 0.3406464461359017
+   },
+   {
+    "alpha": 15.599999999999998,
+    "course_stable": true,
+    "course_period": 157.88163053359673,
+    "my_period": 157.88162946600005,
+    "course_xmax": 2.021813615224723,
+    "my_xmax": 2.0219417729231357,
+    "course_xmin": 0.3424120799248169,
+    "my_xmin": 0.3424119282660315
+   },
+   {
+    "alpha": 15.799999999999999,
+    "course_stable": true,
+    "course_period": 158.87175029166474,
+    "my_period": 158.87174900016802,
+    "course_xmax": 2.0298122667473284,
+    "my_xmax": 2.029999643352912,
+    "course_xmin": 0.34515254512076354,
+    "my_xmin": 0.3451451133558745
+   },
+   {
+    "alpha": 16.0,
+    "course_stable": true,
+    "course_period": 159.88812350203946,
+    "my_period": 159.88812250335428,
+    "course_xmax": 2.0357505515183933,
+    "my_xmax": 2.0359846827980563,
+    "course_xmin": 0.34929702363601467,
+    "my_xmin": 0.3492861249494816
+   },
+   {
+    "alpha": 16.2,
+    "course_stable": true,
+    "course_period": 160.91886434039404,
+    "my_period": 160.9188648510904,
+    "course_xmax": 2.038273077551075,
+    "my_xmax": 2.038482329147932,
+    "course_xmin": 0.35572198660001103,
+    "my_xmin": 0.3557204155446897
+   },
+   {
+    "alpha": 16.4,
+    "course_stable": true,
+    "course_period": 161.90896253495282,
+    "my_period": 161.9089632169356,
+    "course_xmax": 2.0333850009209335,
+    "my_xmax": 2.0336001175477243,
+    "course_xmin": 0.3667875148896372,
+    "my_xmin": 0.36678650387355977
+   }
+  ]
+ }
+}
